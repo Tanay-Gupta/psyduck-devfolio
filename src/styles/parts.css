@@ -1,0 +1,93 @@
+/* ---- buttons and links ---- */
+.button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 13px 34px 14px; font-family: var(--display); font-size: 17px; line-height: 1.2; text-decoration: none; color: #fff; isolation: isolate; transition: transform 0.35s var(--snap), color 0.2s; }
+.button::before, .button::after { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); background: var(--ink); }
+.button::after { background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s var(--out); }
+.button:active { transform: scale(0.96); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+.link { display: inline-block; padding-block: 6px; font-family: var(--display); font-size: 16px; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; transition: text-underline-offset 0.25s var(--snap), color 0.2s; }
+@media (hover: hover) {
+  .button:hover::after { transform: none; }
+  .link:hover, a:hover > .link { text-underline-offset: 10px; }
+}
+
+/* ---- focus lines, tone, sound effects ---- */
+.lines { overflow: visible; position: absolute; width: max(150vw, 1500px); max-width: none; aspect-ratio: 1; translate: -50% -50%; fill: var(--cover-deep); pointer-events: none; }
+.lines path { transform-origin: 0 0; }
+.tone { display: block; max-width: none; fill: var(--tone, var(--ink)); pointer-events: none; }
+
+.sfx { position: absolute; pointer-events: none; z-index: 3; }
+.sfx-kana { display: flex; font: 400 clamp(38px, 6vw, 92px) / 1 var(--display); color: #fff; -webkit-text-stroke: 0.13em var(--ink); paint-order: stroke fill; letter-spacing: 0.02em; }
+.sfx-kana > span { display: inline-block; transform: rotate(calc(sin(var(--i) * 2.3) * 7deg)) translateY(calc(cos(var(--i) * 1.9) * 7%)); }
+.sfx-en { display: table; font-size: 14px; line-height: 1.3; margin-top: 4px; padding: 1px 8px 2px; background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+.js [data-reveal] .sfx-kana > span { scale: 0; }
+.js [data-reveal].is-in .sfx-kana > span { scale: 1; transition: scale 0.45s var(--snap) calc(500ms + var(--i) * 70ms); }
+
+/* ---- panels ---- */
+.panel { position: relative; --shape: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.panel::before { content: ''; position: absolute; inset: 0; background: var(--ink); clip-path: var(--shape); }
+.panel-fill { position: absolute; inset: var(--line); background: var(--panel, #fff); clip-path: var(--shape); overflow: hidden; }
+.panel-body { position: relative; }
+
+/* ---- balloons ---- */
+.balloon { position: relative; --edge: 4px; }
+.balloon-text { position: relative; padding: 18px 28px; background: #fff; color: var(--ink); border: var(--edge) solid var(--ink); border-radius: 46% 54% 50% 50% / 58% 60% 40% 42%; text-align: center; line-height: 1.35; }
+.balloon-tail { position: absolute; z-index: 1; width: 46px; bottom: -28px; fill: #fff; stroke: var(--ink); stroke-width: 5.2; stroke-linejoin: round; overflow: visible; }
+.balloon.tail-right .balloon-tail { right: 30%; }
+.balloon.tail-left .balloon-tail { left: 30%; transform: scaleX(-1); }
+
+/* ---- the shout balloon ---- */
+.burst { position: relative; display: grid; place-items: center; text-align: center; font-family: var(--display); line-height: 1.15; color: #fff; isolation: isolate; }
+.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; fill: var(--accent); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.burst svg polygon { vector-effect: non-scaling-stroke; }
+.burst > span { max-width: 66%; }
+
+/* ---- devices ---- */
+.device { position: relative; border: 5px solid var(--ink); background: var(--ink); overflow: hidden; }
+.device-phone { border-radius: 13% / 6.2%; width: min(100%, 300px); box-shadow: inset 0 0 0 5px #fff; padding: 9px; background: #fff; }
+.device-phone .device-screen { border-radius: 9.5% / 4.4%; overflow: hidden; border: 3px solid var(--ink); }
+.device-browser { border-radius: 14px; width: 100%; }
+.device-bar { display: flex; gap: 7px; padding: 10px 13px; background: #fff; border-bottom: 5px solid var(--ink); }
+.device-bar i { width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; }
+.device-plain { border-radius: 4px; width: 100%; }
+.device img { width: 100%; }
+
+/* ---- nav ---- */
+.nav { position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); left: var(--side); right: var(--side); display: flex; align-items: center; gap: 6px; max-width: calc(1400px - 2 * var(--side)); margin-inline: auto; height: 56px; pointer-events: none; }
+.nav > * { pointer-events: auto; }
+.nav::before { content: ''; position: absolute; inset: 0 -14px; background: #fff; border: 4px solid var(--ink); z-index: -1; opacity: 0; transform: translateY(-140%); transition: transform 0.5s var(--out), opacity 0.2s; }
+.nav.is-stuck::before { opacity: 1; transform: none; }
+.nav-name { font-family: var(--display); font-size: 22px; text-decoration: none; margin-right: auto; opacity: 0; transform: translateY(-10px); transition: opacity 0.3s, transform 0.5s var(--out); }
+.is-stuck .nav-name, .is-open .nav-name { opacity: 1; transform: none; }
+.nav-links { display: flex; }
+.nav-links a { padding: 10px 14px; text-decoration: none; position: relative; }
+.nav-links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.35s var(--out); }
+.nav-links a[aria-current]::after { transform: none; }
+@media (hover: hover) { .nav-links a:hover::after { transform: none; } }
+.nav-sound { width: 44px; height: 44px; display: grid; place-items: center; }
+.nav-sound svg { width: 25px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav-sound .fill { fill: currentColor; }
+.nav-toggle { display: none; font-family: var(--display); font-size: 16px; min-height: 44px; padding: 0 4px 0 10px; }
+.menu { position: fixed; z-index: 45; inset: 0; display: grid; grid-auto-rows: 1fr; gap: 10px; padding: calc(max(12px, env(safe-area-inset-top)) + 72px) 14px max(16px, env(safe-area-inset-bottom)); background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); visibility: hidden; transition: clip-path 0.55s var(--out), visibility 0s 0.55s; }
+.menu.is-open { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); visibility: visible; transition: clip-path 0.55s var(--out); }
+.menu a { display: flex; align-items: center; padding: 0 28px; font: 400 clamp(32px, 11vw, 60px) / 1 var(--display); text-decoration: none; background: var(--paper); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 0 100%); margin-bottom: -20px; transform: translateX(-104%); }
+.menu a:nth-child(n + 2) { clip-path: polygon(0 22px, 100% 0, 100% calc(100% - 22px), 0 100%); }
+.menu a:last-child { clip-path: polygon(0 22px, 100% 0, 100% 100%, 0 100%); margin-bottom: 0; }
+.menu a:nth-child(1) { background: var(--cover); }
+.menu a:nth-child(3) { background: var(--tint); }
+.menu.is-open a { transform: none; transition: transform 0.6s var(--out) calc(var(--i) * 60ms + 60ms); }
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+}
+@media (min-width: 861px) { .menu { display: none; } }
+.menu-open { overflow: hidden; }
+
+/* ---- the duck ---- */
+.duck { position: relative; width: 100%; aspect-ratio: 1; }
+.duck-press { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; outline-offset: -20px; }
+.duck-still, .duck-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.duck-canvas { opacity: 0; }
+.is-live .duck-canvas { opacity: 1; }
+.is-live .duck-still { visibility: hidden; }
+.duck-still.is-bumped { transform-origin: 50% 92%; animation: squash 0.6s var(--out); }
+@keyframes squash { 0% { transform: none; } 18% { transform: scale(1.14, 0.8); } 45% { transform: scale(0.94, 1.08); } 70% { transform: scale(1.03, 0.97); } }

@@ -1,0 +1,63 @@
+@font-face { font-family: Dela; src: url('/fonts/dela-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: Dela; src: url('/fonts/dela-latin-ext.woff2') format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF; }
+@font-face { font-family: Dela; src: url('/fonts/dela-sfx.woff2') format('woff2'); font-display: swap; unicode-range: U+3040-30FF; }
+@font-face { font-family: Shippori; src: url('/fonts/shippori-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: Shippori; src: url('/fonts/shippori-latin-ext.woff2') format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF; }
+
+:root {
+  --ink: #111;
+  --display: Dela, 'Arial Black', 'Hiragino Kaku Gothic StdN', sans-serif;
+  --text: Shippori, 'Hiragino Kaku Gothic ProN', 'Segoe UI', system-ui, sans-serif;
+  --line: 4px;
+  --gap: 14px;
+  --side: clamp(16px, 4vw, 64px);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --snap: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+@view-transition { navigation: auto; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; background: #f3f2ec; }
+body { margin: 0; font: 400 17px/1.65 var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.site { background: var(--paper); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+strong { font-weight: 400; font-family: var(--display); font-size: 0.94em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--ink); color: var(--cover); }
+.wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: max(var(--side), env(safe-area-inset-left)) max(var(--side), env(safe-area-inset-right)); }
+.skip { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 10px 16px; background: #fff; border: 3px solid var(--ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* ---- arriving on scroll. Only hidden when JavaScript is there to show it ---- */
+.js [data-reveal='rise'] { opacity: 0; transform: translateY(36px); }
+.js [data-reveal='rise'].is-in { opacity: 1; transform: none; transition: opacity 0.5s ease var(--delay, 0ms), transform 0.9s var(--out) var(--delay, 0ms); }
+.js [data-reveal='wipe'] { clip-path: polygon(-12% -12%, -12% -12%, -40% 112%, -40% 112%); transform: translateY(24px); }
+.js [data-reveal='wipe'].is-in { clip-path: polygon(-12% -12%, 150% -12%, 122% 112%, -40% 112%); transform: none; transition: clip-path 0.95s var(--out) var(--delay, 0ms), transform 0.95s var(--out) var(--delay, 0ms); }
+.js [data-reveal='pop'] { opacity: 0; transform: scale(0.82) rotate(-2deg); transform-origin: 0 70%; }
+.js [data-reveal='pop'].is-in { opacity: 1; transform: none; transition: opacity 0.25s ease, transform 0.7s var(--snap); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .js [data-reveal] .book { transform: none !important; }
+  .js [data-reveal] .sfx-kana > span { scale: 1 !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---- turning the page ---- */
+::view-transition-old(root) { animation: page-out 0.5s var(--out) both; }
+::view-transition-new(root) { animation: page-in 0.6s var(--out) both; }
+@keyframes page-out { to { transform: translateX(-6%); filter: brightness(0.7); } }
+@keyframes page-in {
+  from { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(-30% 0, 130% 0, 100% 100%, -60% 100%); }
+}
