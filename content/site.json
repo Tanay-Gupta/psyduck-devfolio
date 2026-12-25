@@ -1,0 +1,296 @@
+{
+  "$schema": "./schema.json",
+  "site": {
+    "url": "",
+    "title": "Reva Kulkarni, software engineer in Pune",
+    "description": "Reva Kulkarni builds payment systems, commuter apps and small tools for people who are in a hurry. See her projects, her work history and how to reach her.",
+    "keywords": ["Reva Kulkarni", "software engineer", "full-stack developer", "Pune", "React", "Node.js", "Flutter"],
+    "language": "en",
+    "allowAiCrawlers": true
+  },
+  "theme": {
+    "preset": "yuzu",
+    "soundEffectText": true,
+    "sound": true
+  },
+  "person": {
+    "name": "Reva Kulkarni",
+    "firstName": "Reva",
+    "role": "Software engineer",
+    "location": "Pune, India",
+    "email": "hello@example.com",
+    "phone": "",
+    "availability": "Open to new roles from March",
+    "photo": "/images/portrait.svg",
+    "photoAlt": "Ink drawing of Reva at her desk, holding a mug",
+    "photoStyle": "original",
+    "resumeFile": "",
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/" }
+    ]
+  },
+  "hero": {
+    "line": "I build the parts of an app you only notice when they break.",
+    "primaryLabel": "See my work",
+    "secondaryLabel": "Say hello"
+  },
+  "mascot": {
+    "show": true,
+    "name": "Tofu",
+    "image": "",
+    "hint": "Stuck on a bug? Press me.",
+    "lines": [
+      "What did you expect to happen?",
+      "Read me the error. The whole thing.",
+      "What changed since it last worked?",
+      "Are you sure that's the file that's running?",
+      "Say it again, but slower.",
+      "Have you eaten?"
+    ]
+  },
+  "work": {
+    "title": "Things I've built",
+    "intro": "Two for work, two for myself. Each one has the full story behind it, including the parts that went badly.",
+    "projects": [
+      {
+        "slug": "tiffin",
+        "title": "Tiffin",
+        "summary": "An app for home cooks who deliver lunch. It turns forty WhatsApp messages into one packing list.",
+        "year": "2024",
+        "role": "Design and code",
+        "stack": ["Flutter", "Node.js", "Postgres"],
+        "cover": "/images/projects/tiffin.webp",
+        "coverAlt": "Tiffin's packing screen, showing 38 lunches going out at 11:30",
+        "frame": "phone",
+        "color": "#FF7A1F",
+        "sfx": "ジュー",
+        "link": "https://example.com",
+        "repo": "",
+        "story": [
+          {
+            "heading": "It started with my neighbour",
+            "text": "Anjali cooks lunch for about forty people from her kitchen in Model Colony. Every night she scrolled through WhatsApp with a notebook, writing down who was travelling, who wanted extra dal and who had changed their mind twice.\n\nShe got it wrong maybe once a week. She remembered every single one.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "What I got wrong first",
+            "text": "My first version was a proper order management system, with categories and a dashboard. Anjali used it for two days and went back to the notebook.\n\nSo I sat in her kitchen for a morning. Her hands were covered in flour the whole time. She needed one list, in the order she packs, with buttons she could hit with a knuckle. That became the whole app.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "The bit I'm proud of",
+            "text": "Customers never install anything. They keep sending normal messages, and Tiffin reads the ones that sound like a change (\"no lunch tmrw\") and asks Anjali to confirm with one tap. When it isn't sure, it says so and shows her the message.",
+            "image": "",
+            "imageAlt": ""
+          }
+        ],
+        "results": [
+          "Eleven kitchens in Pune use it every weekday",
+          "Packing starts about 25 minutes later than it used to",
+          "Anjali threw the notebook away"
+        ]
+      },
+      {
+        "slug": "halt",
+        "title": "Halt",
+        "summary": "Tells you when the Lonavala local will really arrive, even with no signal.",
+        "year": "2023",
+        "role": "Side project",
+        "stack": ["Flutter", "SQLite", "Go"],
+        "cover": "/images/projects/halt.webp",
+        "coverAlt": "Halt showing a train four minutes away from Shivajinagar station",
+        "frame": "phone",
+        "color": "#1FA8F2",
+        "sfx": "ガタンゴトン",
+        "link": "https://example.com",
+        "repo": "https://github.com/",
+        "story": [
+          {
+            "heading": "The problem is Khadki",
+            "text": "My phone loses signal somewhere around Khadki station, which is exactly when I need to know if I'll make my connection. The official app shows a spinner. I had a lot of time to be annoyed about that spinner.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "Phones talking to phones",
+            "text": "Halt keeps the timetable and three months of past delays on your phone, so it can always make a decent guess. If other people on the train have the app, their phones quietly share what they know over Bluetooth.\n\nGetting that to work without eating the battery took four months of weekends. The trick was to listen only while the train is standing at a station.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "Honest numbers",
+            "text": "Halt tells you when it's guessing and what the guess is based on. People forgive a wrong guess. They don't forgive a confident one.",
+            "image": "",
+            "imageAlt": ""
+          }
+        ],
+        "results": [
+          "About 2,000 people open it on a weekday morning",
+          "Right to within two minutes, four times out of five",
+          "I have missed one train since. I was asleep"
+        ]
+      },
+      {
+        "slug": "settle",
+        "title": "Settle",
+        "summary": "Matches what a clinic earned with what the bank received, and only asks about the odd ones.",
+        "year": "2022",
+        "role": "Lead engineer",
+        "stack": ["React", "TypeScript", "Python", "Postgres"],
+        "cover": "/images/projects/settle.webp",
+        "coverAlt": "Settle's daily screen, with four payments waiting for a person to check",
+        "frame": "browser",
+        "color": "#FFD21E",
+        "sfx": "カチッ",
+        "link": "https://example.com",
+        "repo": "",
+        "story": [
+          {
+            "heading": "Three hours, every evening",
+            "text": "Asha ran accounts for a group of four clinics. After closing time she would open the bank statement in one window and the billing software in another, and tick off payments by hand until nine.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "Start with the boring rules",
+            "text": "Everyone on the team wanted to try something clever. We looked at two months of Asha's spreadsheets first, and nine payments out of ten matched on the reference number and the amount. So we wrote those two rules, shipped them, and spent our time on the tenth.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "Naming things the way Asha does",
+            "text": "Early screens said \"unreconciled exception\". Asha called it \"the 400 short one\". We used her words everywhere, and the support questions mostly stopped.",
+            "image": "",
+            "imageAlt": ""
+          }
+        ],
+        "results": [
+          "Three hours became twenty minutes",
+          "Nine in ten payments match on their own overnight",
+          "Asha leaves at six"
+        ]
+      },
+      {
+        "slug": "quack",
+        "title": "quack",
+        "summary": "A rubber duck for your terminal. It asks questions until you find your own bug.",
+        "year": "2024",
+        "role": "Open source",
+        "stack": ["Rust"],
+        "cover": "/images/projects/quack.webp",
+        "coverAlt": "A terminal session where quack asks three questions and the bug is found",
+        "frame": "browser",
+        "color": "#A9DDF7",
+        "sfx": "ガーガー",
+        "link": "",
+        "repo": "https://github.com/",
+        "story": [
+          {
+            "heading": "A joke that got used",
+            "text": "I wrote quack on a Friday to make a teammate laugh. It had six questions and picked one at random. On Monday three people told me it had worked.",
+            "image": "",
+            "imageAlt": ""
+          },
+          {
+            "heading": "Why it stays small",
+            "text": "People keep asking me to connect it to a language model. I've said no so far. The point is that you do the thinking. It has about sixty questions now and a few rules for which one comes next, and it never sends your words anywhere.",
+            "image": "",
+            "imageAlt": ""
+          }
+        ],
+        "results": [
+          "About 900 stars, which is 890 more than I expected",
+          "Sixty questions, a third of them from other people",
+          "Zero network calls"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "Hi, I'm Reva.",
+    "paragraphs": [
+      "I've been writing software for five years, mostly for people who are standing up while they use it. Cooks, bus conductors, clinic receptionists. They don't have time for a tour of the interface, and I've learned a lot from that.",
+      "I like the unglamorous end of the job. Retries, refunds, the screen you see when the network drops. If I've done it well, nobody mentions it.",
+      "I got the duck in my first week at work. You explain the bug to the duck, and halfway through you hear yourself say the answer. It still works, which is a little embarrassing."
+    ],
+    "facts": [
+      { "label": "Right now", "value": "Ticket payments at Farebox" },
+      { "label": "Learning", "value": "Rust, and how to keep basil alive" },
+      { "label": "Away from work", "value": "Trail running, badly. Reading manga, well" },
+      { "label": "Speaks", "value": "Marathi, Hindi, English" }
+    ]
+  },
+  "experience": {
+    "title": "The story so far",
+    "intro": "Pull a book off the shelf.",
+    "jobs": [
+      {
+        "company": "Farebox",
+        "role": "Senior software engineer",
+        "start": "2023",
+        "end": "Now",
+        "location": "Pune",
+        "summary": "Farebox runs ticket payments for city buses. I look after the part that takes the money, which has to work on a moving bus with one bar of signal.",
+        "highlights": [
+          "Rebuilt offline ticketing so a conductor can sell all day without a connection",
+          "Found and fixed a double refund bug that had been around for two years",
+          "Run the on-call rota, and got it down to one bad night a month"
+        ],
+        "color": "#FFD21E"
+      },
+      {
+        "company": "Plainsong",
+        "role": "Full-stack developer",
+        "start": "2021",
+        "end": "2023",
+        "location": "Pune and remote",
+        "summary": "A nine-person studio that builds software for clinics and schools. I joined as the second developer and stayed long enough to lead Settle.",
+        "highlights": [
+          "Led Settle from the first interview to four clinics using it daily",
+          "Set up testing and releases, so shipping stopped being a Friday event",
+          "Taught two interns, who both now review my code"
+        ],
+        "color": "#1FA8F2"
+      },
+      {
+        "company": "Northlane",
+        "role": "Junior developer",
+        "start": "2020",
+        "end": "2021",
+        "location": "Remote",
+        "summary": "My first job, started from my parents' dining table. I fixed bugs in a school admissions portal and learned to read code I hadn't written.",
+        "highlights": [
+          "Closed 140 bugs in the first year and caused about 12",
+          "Cut the admissions page from nine seconds to two",
+          "Was given a rubber duck"
+        ],
+        "color": "#FF7A1F"
+      }
+    ],
+    "education": [
+      { "title": "B.E. Computer Engineering", "place": "Savitribai Phule Pune University", "year": "2020" }
+    ]
+  },
+  "toolbox": {
+    "title": "What I reach for",
+    "groups": [
+      { "label": "Every day", "items": ["TypeScript", "React", "Node.js", "Postgres"] },
+      { "label": "Most weeks", "items": ["Flutter", "Go", "Redis", "Docker", "AWS"] },
+      { "label": "When the job needs it", "items": ["Python", "Kafka", "Terraform", "SQLite", "Rust", "Figma"] }
+    ]
+  },
+  "contact": {
+    "title": "Stuck on something?",
+    "text": "Tell me what's broken, or what you'd like to build. I read everything and usually reply within two days.",
+    "formEndpoint": "",
+    "success": "Got it. I'll write back within two days."
+  },
+  "footer": {
+    "note": "Drawn, typed and debugged in Pune.",
+    "templateCredit": true
+  }
+}

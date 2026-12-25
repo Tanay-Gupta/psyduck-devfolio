@@ -1,0 +1,614 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portfolio content",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "person": {
+      "title": "You",
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Full name",
+          "description": "Shown huge on the cover. It resizes itself to fit.",
+          "type": "string"
+        },
+        "firstName": {
+          "title": "First name",
+          "type": "string"
+        },
+        "role": {
+          "title": "What you do",
+          "description": "A short job title, like \"Software engineer\".",
+          "type": "string"
+        },
+        "location": {
+          "title": "Where you are",
+          "type": "string"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "phone": {
+          "title": "Phone",
+          "description": "Optional. Appears on your résumé and contact card.",
+          "type": "string"
+        },
+        "availability": {
+          "title": "Availability",
+          "description": "The burst on the cover. Leave empty to hide it.",
+          "type": "string"
+        },
+        "photo": {
+          "title": "Your picture",
+          "description": "Portrait works best, at least 900px tall.",
+          "type": "string"
+        },
+        "photoAlt": {
+          "title": "Describe the picture",
+          "description": "Read aloud by screen readers.",
+          "type": "string"
+        },
+        "photoStyle": {
+          "title": "Picture style",
+          "enum": [
+            "ink",
+            "original"
+          ]
+        },
+        "resumeFile": {
+          "title": "Résumé PDF",
+          "description": "Optional, e.g. /resume.pdf. Without one, the site makes a résumé page from your content.",
+          "type": "string"
+        },
+        "socials": {
+          "title": "Links",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "title": "Name",
+                "type": "string"
+              },
+              "url": {
+                "title": "Address",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "name",
+        "firstName",
+        "role",
+        "email",
+        "photo"
+      ],
+      "additionalProperties": false
+    },
+    "hero": {
+      "title": "Cover",
+      "type": "object",
+      "properties": {
+        "line": {
+          "title": "Your one line",
+          "description": "What you do, the way you would say it to a friend.",
+          "type": "string"
+        },
+        "primaryLabel": {
+          "title": "Main button",
+          "type": "string"
+        },
+        "secondaryLabel": {
+          "title": "Second button",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "primaryLabel"
+      ],
+      "additionalProperties": false
+    },
+    "mascot": {
+      "title": "Mascot",
+      "type": "object",
+      "properties": {
+        "show": {
+          "title": "Show the mascot",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "image": {
+          "title": "Use your own art",
+          "description": "A PNG, WebP or SVG with a transparent background replaces the 3D duck. Only use art you have the rights to.",
+          "type": "string"
+        },
+        "hint": {
+          "title": "What it says first",
+          "type": "string"
+        },
+        "lines": {
+          "title": "What it says when pressed",
+          "description": "One per line.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "work": {
+      "title": "Projects",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "intro": {
+          "title": "Intro",
+          "type": "string"
+        },
+        "projects": {
+          "title": "Projects",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "title": "Name",
+                "type": "string"
+              },
+              "slug": {
+                "title": "Web address",
+                "description": "Lowercase words with dashes. Becomes /work/your-project/.",
+                "type": "string"
+              },
+              "summary": {
+                "title": "One or two sentences",
+                "type": "string"
+              },
+              "year": {
+                "title": "Year",
+                "type": "string"
+              },
+              "role": {
+                "title": "Your part in it",
+                "type": "string"
+              },
+              "stack": {
+                "title": "Made with",
+                "description": "One per line.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cover": {
+                "title": "Screenshot",
+                "type": "string"
+              },
+              "coverAlt": {
+                "title": "Describe the screenshot",
+                "type": "string"
+              },
+              "frame": {
+                "title": "Drawn inside",
+                "enum": [
+                  "phone",
+                  "browser",
+                  "plain"
+                ]
+              },
+              "color": {
+                "title": "Panel colour",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "sfx": {
+                "title": "Sound effect in the panel",
+                "enum": [
+                  "",
+                  "ジュー",
+                  "ガタンゴトン",
+                  "カチッ",
+                  "ガーガー",
+                  "カタカタ",
+                  "ドン",
+                  "キラキラ",
+                  "ゴゴゴ",
+                  "シーン",
+                  "ピコーン"
+                ]
+              },
+              "link": {
+                "title": "Live link",
+                "type": "string"
+              },
+              "repo": {
+                "title": "Code link",
+                "type": "string"
+              },
+              "story": {
+                "title": "The story",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "title": "Heading",
+                      "type": "string"
+                    },
+                    "text": {
+                      "title": "Text",
+                      "description": "Leave an empty line between paragraphs.",
+                      "type": "string"
+                    },
+                    "image": {
+                      "title": "Picture",
+                      "type": "string"
+                    },
+                    "imageAlt": {
+                      "title": "Describe the picture",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "heading",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "results": {
+                "title": "How it turned out",
+                "description": "One per line.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "slug",
+              "summary",
+              "cover"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "about": {
+      "title": "About",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "paragraphs": {
+          "title": "Your story",
+          "description": "Leave an empty line between paragraphs.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "title": "Small facts",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "title": "Label",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title",
+        "paragraphs"
+      ],
+      "additionalProperties": false
+    },
+    "experience": {
+      "title": "Experience",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "intro": {
+          "title": "Intro",
+          "type": "string"
+        },
+        "jobs": {
+          "title": "Jobs, newest first",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "company": {
+                "title": "Company",
+                "type": "string"
+              },
+              "role": {
+                "title": "Role",
+                "type": "string"
+              },
+              "start": {
+                "title": "From",
+                "type": "string"
+              },
+              "end": {
+                "title": "To",
+                "type": "string"
+              },
+              "location": {
+                "title": "Place",
+                "type": "string"
+              },
+              "summary": {
+                "title": "What it was like",
+                "type": "string"
+              },
+              "highlights": {
+                "title": "Highlights",
+                "description": "One per line. Three is plenty.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "color": {
+                "title": "Book colour",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "company",
+              "role",
+              "start",
+              "end",
+              "summary"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "education": {
+          "title": "Education",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "title": "Degree or course",
+                "type": "string"
+              },
+              "place": {
+                "title": "Where",
+                "type": "string"
+              },
+              "year": {
+                "title": "Year",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "toolbox": {
+      "title": "Skills",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "groups": {
+          "title": "Groups, most used first",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "title": "How often",
+                "type": "string"
+              },
+              "items": {
+                "title": "Tools",
+                "description": "One per line.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "contact": {
+      "title": "Contact",
+      "type": "object",
+      "properties": {
+        "title": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "formEndpoint": {
+          "title": "Form address",
+          "description": "From Formspree, Web3Forms, Getform or similar. Left empty, the form opens the visitor's email app.",
+          "type": "string"
+        },
+        "success": {
+          "title": "Shown after sending",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "theme": {
+      "title": "Look",
+      "type": "object",
+      "properties": {
+        "preset": {
+          "title": "Colours",
+          "enum": [
+            "yuzu",
+            "ramune",
+            "sakura",
+            "matcha",
+            "akabeni",
+            "sumi"
+          ]
+        },
+        "soundEffectText": {
+          "title": "Japanese sound effects on the page",
+          "type": "boolean"
+        },
+        "sound": {
+          "title": "Sounds when things are pressed",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "site": {
+      "title": "Search and sharing",
+      "type": "object",
+      "properties": {
+        "url": {
+          "title": "Your web address",
+          "description": "Like https://yourname.com. On Vercel, Netlify and Cloudflare it can be left empty.",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title in search results",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description in search results",
+          "type": "string"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "description": "One per line.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "title": "Language code",
+          "description": "en, hi, es, fr and so on.",
+          "type": "string"
+        },
+        "allowAiCrawlers": {
+          "title": "Let AI assistants read the site",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "language"
+      ],
+      "additionalProperties": false
+    },
+    "footer": {
+      "title": "Footer",
+      "type": "object",
+      "properties": {
+        "note": {
+          "title": "Last words",
+          "type": "string"
+        },
+        "templateCredit": {
+          "title": "Credit the template",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "person",
+    "hero",
+    "mascot",
+    "work",
+    "about",
+    "experience",
+    "toolbox",
+    "contact",
+    "theme",
+    "site",
+    "footer"
+  ],
+  "additionalProperties": false
+}

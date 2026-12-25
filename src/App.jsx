@@ -1,60 +1,31 @@
-import React from 'react';
+import { useMemo } from 'react';
+import { ContentContext, typeset } from './lib/content.jsx';
+import { presetVars } from './lib/presets.js';
+import Home from './pages/Home.jsx';
+import Missing from './pages/Missing.jsx';
+import Project from './pages/Project.jsx';
+import Resume from './pages/Resume.jsx';
 
-import Doodles from './components/Doodles';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Ribbon from './components/Ribbon';
-import Experience from './components/Experience';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-
-function App() {
-  return (
-    <>
-      <Doodles />
-      <Navbar />
-      <Hero />
-
-      <div className="container mx-auto px-6 py-10 md:py-20 relative">
-        <main>
-          <About />
-        </main>
-      </div>
-
-      <Ribbon bgColor="bg-gray-800" rotation="-rotate-2">
-        <span className="mx-4">JAVA</span><span className="text-[var(--primary-blue)] mx-4">*</span>
-        <span className="mx-4">SPRING BOOT</span><span className="text-[var(--primary-yellow)] mx-4">*</span>
-        <span className="mx-4">PYTHON</span><span className="text-[var(--primary-blue)] mx-4">*</span>
-        <span className="mx-4">FLUTTER</span><span className="text-[var(--primary-yellow)] mx-4">*</span>
-        <span className="mx-4">REACT.JS</span><span className="text-[var(--primary-blue)] mx-4">*</span>
-        <span className="mx-4">AWS</span><span className="text-[var(--primary-yellow)] mx-4">*</span>
-      </Ribbon>
-
-      <div className="container mx-auto px-6 py-10 md:py-20 relative">
-        <main>
-          <Experience />
-          <Skills />
-          <Projects />
-        </main>
-      </div>
-
-      <Ribbon bgColor="bg-[var(--accent-orange)]" rotation="rotate-2" reverse={true}>
-        <span className="mx-4">LET'S BUILD SOMETHING AMAZING</span><span className="text-yellow-300 mx-4">*</span>
-        <span className="mx-4">COLLABORATE</span><span className="text-yellow-300 mx-4">*</span>
-        <span className="mx-4">INNOVATE</span><span className="text-yellow-300 mx-4">*</span>
-        <span className="mx-4">CREATE</span><span className="text-yellow-300 mx-4">*</span>
-      </Ribbon>
-
-      <div className="container mx-auto px-6">
-        <Contact />
-      </div>
-
-      <Footer />
-    </>
-  );
+function pick(path, content) {
+  const clean = path.replace(/\/+$/, '') || '/';
+  if (clean === '/') return <Home />;
+  if (clean === '/resume') return <Resume />;
+  const slug = clean.match(/^\/work\/([^/]+)$/)?.[1];
+  const project = slug && content.work.projects.find((p) => p.slug === slug);
+  return project ? <Project project={project} /> : <Missing />;
 }
 
-export default App;
+/** Each page is its own HTML file, so there's no router: just the address. */
+export default function App({ path, content: raw }) {
+  const content = useMemo(() => typeset(raw), [raw]);
+  return (
+    <ContentContext value={content}>
+      <div className="site" style={presetVars(content.theme.preset)}>
+        <a className="skip" href="#main">
+          Skip to the content
+        </a>
+        {pick(path, content)}
+      </div>
+    </ContentContext>
+  );
+}
